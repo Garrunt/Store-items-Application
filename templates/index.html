@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Store Manager</title>
+    <style>
+        /* Keeping it simple with CSS Grid for layout */
+        body { font-family: sans-serif; padding: 20px; }
+        .card { border: 1px solid #ccc; padding: 10px; margin: 10px; border-radius: 8px; }
+    </style>
+</head>
+<body>
+    <h1>Register New Item</h1>
+    <form action="/add" method="POST">
+        <input type="text" name="name" placeholder="Item Name" required>
+        <input type="text" name="category" placeholder="Category" required>
+        <label><input type="checkbox" name="is_prize"> Is this a prize?</label>
+        <button type="submit">Add Item</button>
+    </form>
+
+    <h2>Inventory</h2>
+    {% for item in items %}
+    <div class="card">
+        <h3>{{ item.name }}</h3>
+        <p>Category: {{ item.category }} | {% if item.is_prize %}⭐ Prize{% else %}Stock{% endif %}</p>
+    </div>
+    {% endfor %}
+</body>
+</html>
